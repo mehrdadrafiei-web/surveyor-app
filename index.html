@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>سامانه خوداظهاری مهندسان نقشه‌بردار</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f1f5f9;
+      --card-bg: #ffffff;
+      --primary: #0f2942;
+      --primary-light: #1e3a5f;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning-bg: #fffbeb;
+      --warning-border: #f59e0b;
+      --warning-text: #92400e;
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(15, 41, 66, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 90px;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 18px 16px 24px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 16px rgba(15, 41, 66, 0.18);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .app-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .badge-pro {
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 0.7rem;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .app-subtitle {
+      font-size: 0.79rem;
+      color: #cbd5e1;
+    }
+
+    /* Role Switcher Banner */
+    .role-bar {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .role-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      padding: 7px 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .role-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--card-bg);
+      margin: -14px 12px 14px;
+      padding: 5px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: relative;
+      z-index: 10;
+    }
+
+    .nav-tab {
+      flex: 1 1 auto;
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .container {
+      padding: 0 14px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 13px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 420px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+
+    .required {
+      color: var(--danger);
+      margin-right: 2px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.87rem;
+      color: var(--text-main);
+      background: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .ltr-input {
+      direction: ltr;
+      text-align: left;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .error-msg {
+      font-size: 0.75rem;
+      color: var(--danger);
+      margin-top: 4px;
+      display: none;
+      font-weight: 600;
+    }
+
+    /* Specialty Selectable Pills / List */
+    .specialty-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .spec-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      cursor: pointer;
+      transition: 0.15s;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    .spec-item.selected {
+      background: #f0fdfa;
+      border-color: var(--accent);
+      color: #0f766e;
+    }
+
+    .spec-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Filter Chips for Citizen Search */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .filter-chip {
+      padding: 6px 11px;
+      border-radius: 20px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Legal Disclaimer Box */
+    .disclaimer-box {
+      background: var(--warning-bg);
+      border: 1.5px solid var(--warning-border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .disclaimer-header {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--warning-text);
+      margin-bottom: 6px;
+    }
+
+    .disclaimer-text {
+      font-size: 0.77rem;
+      color: #451a03;
+      line-height: 1.7;
+      max-height: 155px;
+      overflow-y: auto;
+      padding-left: 4px;
+      text-align: justify;
+    }
+
+    .disclaimer-text ul {
+      padding-right: 16px;
+      margin-top: 4px;
+    }
+
+    .disclaimer-text li {
+      margin-bottom: 4px;
+    }
+
+    .consent-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .consent-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .consent-check span {
+      font-size: 0.79rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.24);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    .btn-navy {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #ffffff;
+    }
+
+    /* Lock Banner */
+    .lock-box {
+      text-align: center;
+      padding: 26px 16px;
+      background: #ffffff;
+      border-radius: var(--radius);
+      border: 1.5px dashed #94a3b8;
+    }
+
+    .lock-icon {
+      font-size: 2.3rem;
+      margin-bottom: 8px;
+    }
+
+    /* Cards in lists */
+    .surveyor-card {
+      background: var(--card-bg);
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow);
+    }
+
+    .s-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .s-name {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .badge-status {
+      font-size: 0.69rem;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-green {
+      background: var(--accent-soft);
+      color: #0f766e;
+    }
+
+    .badge-amber {
+      background: var(--gold-soft);
+      color: #92400e;
+    }
+
+    .badge-red {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .s-meta {
+      font-size: 0.79rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .s-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 8px 0 10px;
+    }
+
+    .s-tag {
+      font-size: 0.7rem;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid #e2e8f0;
+    }
+
+    .s-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 9px;
+      margin-top: 8px;
+    }
+
+    .action-btn {
+      flex: 1 1 auto;
+      padding: 7px 9px;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--primary);
+    }
+
+    .action-btn.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .action-btn.accent {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Quota & Payment Box */
+    .quota-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #f59e0b;
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 13px;
+    }
+
+    .pay-method-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 11px;
+      margin-top: 9px;
+    }
+
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px dashed #64748b;
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-top: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      direction: ltr;
+      word-break: break-all;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 16px;
+      padding: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .receipt-card {
+      border: 2px dashed var(--accent);
+      background: #f0fdfa;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.79rem;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(13, 148, 136, 0.15);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-top">
+      <div class="app-title">📐 سامانه خوداظهاری مهندسان نقشه‌بردار</div>
+      <span class="badge-pro" id="userStatusBadge">کاربر مهمان</span>
+    </div>
+    <p class="app-subtitle">شبکه خوداظهاری همکاران نقشه‌بردار و سامانه ارجاع درخواست کارشناسی به متقاضیان</p>
+
+    <div class="role-bar">
+      <button type="button" class="role-btn active" id="modeCitizenBtn" onclick="setAppMode('citizen')">🏠 متقاضی / مالک (جستجوی کارشناس)</button>
+      <button type="button" class="role-btn" id="modeSurveyorBtn" onclick="setAppMode('surveyor')">👷‍♂️ پنل مهندسان نقشه‌بردار</button>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="nav-tabs" id="navTabsBar"></nav>
+
+  <main class="container">
+
+    <!-- ==================== CITIZEN TAB 1: PUBLIC EXPERT SEARCH ==================== -->
+    <section id="tab-public-search" class="section active">
+      <div class="card" style="background:#f8fafc;">
+        <div style="font-size:0.82rem; font-weight:700; color:var(--primary); margin-bottom:4px;">
+          🔍 جستجوی رایگان کارشناس و مهندس نقشه‌بردار (بدون نیاز به ثبت‌نام)
+        </div>
+        <p style="font-size:0.75rem; color:var(--text-muted);">
+          استان، شهر یا زمینه تخصصی را انتخاب کنید. جهت حفظ حریم خصوصی، شماره تماس و کد ملی مهندسان نمایش داده نمی‌شود و پس از ثبت درخواست، کارشناس منتخب با شما ارتباط می‌گیرد.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="row-2" style="margin-bottom:10px;">
+          <div>
+            <label>استان</label>
+            <select id="pubProvince" onchange="onProvinceChange('pubProvince', 'pubCity', true); renderPublicSearch();">
+              <option value="">همه استان‌ها (۳۱ استان)</option>
+            </select>
+          </div>
+          <div>
+            <label>شهرستان / شهر</label>
+            <select id="pubCity" onchange="renderPublicSearch()">
+              <option value="">همه شهرها</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:10px;">
+          <label>زمینه تخصصی مورد نیاز (انتخاب نمایید)</label>
+          <div class="chip-group" id="pubSpecialtyChips"></div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <input type="text" id="pubKeyword" placeholder="جستجوی نام مهندس یا حوزه ثبتی..." oninput="renderPublicSearch()" />
+        </div>
+      </div>
+
+      <div id="publicResultsList"></div>
+    </section>
+
+    <!-- ==================== CITIZEN TAB 2: MY REQUESTS ==================== -->
+    <section id="tab-my-requests" class="section">
+      <div class="card">
+        <div class="card-title">📋 پیگیری درخواست‌های ثبت‌شده من</div>
+        <p style="font-size:0.76rem; color:var(--text-muted); margin-bottom:10px;">
+          پس از ارسال درخواست، تا ۲۴ ساعت مهلت پاسخگویی کارشناس است. در صورت برقراری ارتباط دکمه «تأیید انجام ارتباط» را بزنید؛ در غیر این صورت پس از ۲۴ ساعت امکان تغییر کارشناس و ارسال مجدد فعال می‌شود.
+        </p>
+        <div id="citizenRequestsList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SURVEYOR TAB 1: SELF DECLARATION ==================== -->
+    <section id="tab-register" class="section">
+      <form id="surveyorForm" novalidate>
+        <div class="card">
+          <div class="card-title">👤 فرم خوداظهاری مهندسان نقشه‌بردار</div>
+
+          <div class="form-group">
+            <label>نام و نام خانوادگی <span class="required">*</span></label>
+            <input type="text" id="fullName" placeholder="مثال: علی رضایی" required />
+            <div class="error-msg" id="errName">لطفاً نام و نام خانوادگی را وارد کنید.</div>
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label>کد ملی ۱۰ رقمی <span class="required">*</span></label>
+              <input type="tel" id="nationalId" class="ltr-input" maxlength="10" placeholder="مثال: 0012345679" required />
+              <div class="error-msg" id="errNationalId">کد ملی معتبر نیست.</div>
+            </div>
+            <div class="form-group">
+              <label>شماره تلفن همراه <span class="required">*</span></label>
+              <input type="tel" id="phone" class="ltr-input" maxlength="11" placeholder="مثال: 09120000000" required />
+              <div class="error-msg" id="errPhone">شماره همراه باید ۱۱ رقم باشد.</div>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label>استان محل فعالیت <span class="required">*</span></label>
+              <select id="province" onchange="onProvinceChange('province', 'city', false)" required></select>
+            </div>
+            <div class="form-group">
+              <label>شهرستان / شهر <span class="required">*</span></label>
+              <select id="city" required></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>واحد / حوزه ثبتی مورد فعالیت <span class="required">*</span></label>
+            <input type="text" id="registryZone" placeholder="مثال: حوزه ثبتی شمال غرب و مرکز تهران" required />
+            <div class="error-msg" id="errZone">وارد کردن حوزه ثبتی الزامی است.</div>
+          </div>
+
+          <div class="form-group">
+            <label>شماره پروانه اشتغال / عضویت نظام مهندسی (اختیاری)</label>
+            <input type="text" id="licenseNo" class="ltr-input" placeholder="مثال: 0106000001" />
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label>زمینه‌های تخصصی (حداقل یک مورد را انتخاب کنید) <span class="required">*</span></label>
+            <div class="specialty-list" id="specialtyCheckboxes"></div>
+            <div class="error-msg" id="errSpec">لطفاً حداقل یک زمینه تخصصی انتخاب کنید.</div>
+          </div>
+        </div>
+
+        <!-- Legal Liability & Consent -->
+        <div class="card">
+          <div class="card-title">⚖️ فرم پذیرش مسئولیت و تعهدنامه قانونی</div>
+          <div class="disclaimer-box">
+            <div class="disclaimer-header">⚠️ متن اقرارنامه و سلب مسئولیت</div>
+            <div class="disclaimer-text">
+              اینجانب با تکمیل و ثبت این فرم، به صورت کاملاً داوطلبانه موارد زیر را تأیید و تعهد می‌نمایم:
+              <ul>
+                <li><strong>اصالت مشخصات:</strong> کلیه اطلاعات ثبت‌شده اعم از نام، کد ملی، تلفن همراه و حوزه ثبتی متعلق به اینجانب بوده و صحت آن‌ها را گواهی می‌کنم.</li>
+                <li><strong>نمایش در بانک همکاران:</strong> رضایت کامل دارم مشخصات اینجانب در «بانک همکاران» صرفاً برای سایر مهندسان نقشه‌بردار عضو سامانه نمایش داده شود.</li>
+                <li><strong>ارجاع متقاضیان عادی:</strong> موافقم متقاضیان عادی بدون مشاهده شماره تماس و کد ملی اینجانب، صرفاً درخواست کارشناسی خود را ثبت نمایند تا امکان بررسی و پاسخگویی فراهم شود.</li>
+                <li><strong>سلب مسئولیت از سامانه:</strong> مسئولیت هرگونه تعامل حرفه‌ای، توافق مالی و اجرای امور فنی بر عهده طرفین است و گردانندگان مینی‌اپ مسئولیتی در قبال صحت اظهارات یا نحوه همکاری نخواهند داشت.</li>
+              </ul>
+            </div>
+          </div>
+
+          <label class="consent-check">
+            <input type="checkbox" id="acceptTerms" />
+            <span>متن تعهدنامه فوق را مطالعه کردم و با پذیرش کامل مسئولیت، مشخصات خود را ثبت می‌کنم.</span>
+          </label>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary" disabled>
+          ✅ تأیید تعهدنامه و عضویت در بانک همکاران
+        </button>
+        <div id="deleteProfileContainer" style="margin-top:10px; display:none;">
+          <button type="button" class="btn" style="background:#fef2f2; color:var(--danger); border:1.5px solid #fecaca;" onclick="deleteMyProfile()">
+            🗑️ حذف کامل اطلاعات و خروج از بانک همکاران
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== SURVEYOR TAB 2: COLLEAGUES DIRECTORY (RESTRICTED) ==================== -->
+    <section id="tab-directory" class="section">
+      <div id="directoryGate"></div>
+    </section>
+
+    <!-- ==================== SURVEYOR TAB 3: INBOX & QUOTA / PAYMENT ==================== -->
+    <section id="tab-inbox" class="section">
+      <div id="surveyorInboxGate"></div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: CREATE CITIZEN REQUEST -->
+  <div class="modal-backdrop" id="requestModal">
+    <div class="modal-box">
+      <div class="card-title">
+        <span>📩 ثبت درخواست کارشناسی / نقشه‌برداری</span>
+        <button type="button" style="border:none;background:none;font-size:1.1rem;cursor:pointer;" onclick="closeModal('requestModal')">✖</button>
+      </div>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+        کارشناس منتخب: <strong id="modalTargetName" style="color:var(--primary);"></strong>
+      </p>
+      <form id="citizenRequestForm">
+        <input type="hidden" id="targetSurveyorId" />
+        <div class="form-group">
+          <label>نام و نام خانوادگی متقاضی / مالک <span class="required">*</span></label>
+          <input type="text" id="reqClientName" placeholder="نام شما" required />
+        </div>
+        <div class="form-group">
+          <label>شماره تماس متقاضی (جهت تماس کارشناس) <span class="required">*</span></label>
+          <input type="tel" id="reqClientPhone" class="ltr-input" maxlength="11" placeholder="09120000000" required />
+        </div>
+        <div class="form-group">
+          <label>زمینه تخصصی مورد نیاز (انتخاب کنید) <span class="required">*</span></label>
+          <div class="specialty-list" id="reqSpecialtyList"></div>
+        </div>
+        <div class="form-group">
+          <label>شرح درخواست و موقعیت ملک <span class="required">*</span></label>
+          <textarea id="reqDescription" placeholder="لطفاً نوع ملک، متراژ تقریبی، پلاک ثبتی یا منطقه و شرح کار مورد نیاز را بنویسید..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">🚀 ارسال رایگان درخواست به کارشناس</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ENGINEER REPLY -->
+  <div class="modal-backdrop" id="replyModal">
+    <div class="modal-box">
+      <div class="card-title">
+        <span>💬 پاسخ کارشناس به درخواست متقاضی</span>
+        <button type="button" style="border:none;background:none;font-size:1.1rem;cursor:pointer;" onclick="closeModal('replyModal')">✖</button>
+      </div>
+      <form id="engineerReplyForm">
+        <input type="hidden" id="replyRequestId" />
+        <div class="form-group">
+          <label>متن پاسخ و اعلام آمادگی / شماره هماهنگی <span class="required">*</span></label>
+          <textarea id="replyText" placeholder="سلام، درخواست شما بررسی شد. جهت هماهنگی بازدید و مدارک ثبتی با شماره بنده تماس بگیرید..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">📤 ارسال پاسخ به متقاضی</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // تنظیمات پرداخت و اشتراک ادامه خدمات
+    // =========================================================================
+    const PAYMENT_CONFIG = {
+      freeConnectionsLimit: 3,
+      subscriptionFeeText: "۲,۰۰۰,۰۰۰ تومان (یا معادل ۵ تتر USDT)",
+      cardNumberDisplay: "6221-0610-0013-0288",
+      cardNumberRaw: "6221061000130288",
+      ibanNumber: "IR900540106580021028196001",
+      cardHolderName: "مهرداد رفیعی",
+      cryptoNetwork: "USDT - شبکه TON / Tether",
+      cryptoWalletAddress: "UQDQSGSk2tXCG_MiopgZ8LBtnVKFyfN0DDxm5hdd_H4BABwl"
+    };
+
+    // ==================== 1. FULL 31 IRAN PROVINCES & CITIES ====================
+    const IRAN_LOCATIONS = {
+      "آذربایجان شرقی": ["تبریز", "مراغه", "مرند", "اهر", "میانه", "بناب", "سراب", "آذرشهر", "هادی‌شهر", "عجب‌شیر", "ملکان", "شبستر", "بستان‌آباد", "هشترود", "جلفا", "اسکو", "سهند"],
+      "آذربایجان غربی": ["ارومیه", "خوی", "بوکان", "مهاباد", "میاندوآب", "سلماس", "پیرانشهر", "نقده", "تکاب", "ماکو", "سردشت", "شاهین‌دژ", "اشنویه", "شوط", "چایپاره"],
+      "اردبیل": ["اردبیل", "پارس‌آباد", "مشگین‌شهر", "خلخال", "گرمی", "بیله‌سوار", "نمین", "نیر", "کوثر", "سرعین"],
+      "اصفهان": ["اصفهان", "کاشان", "خمینی‌شهر", "نجف‌آباد", "شاهین‌شهر", "شهرضا", "فولادشهر", "مبارکه", "آران و بیدگل", "گلپایگان", "زرین‌شهر", "فلاورجان", "لنجان", "نطنز", "نائین", "سمیرم", "خوانسار", "تیران"],
+      "البرز": ["کرج", "فردیس", "کمال‌شهر", "نظرآباد", "محمدشهر", "ماهدشت", "مشکین‌دشت", "هشتگرد", "چهارباغ", "اشتهارد", "طالقان", "گرمدره"],
+      "ایلام": ["ایلام", "دهلران", "ایوان", "آبدانان", "دره‌شهر", "مهران", "سرابله", "ملکشاهی", "بدره"],
+      "بوشهر": ["بوشهر", "برازجان", "بندر گناوه", "بندر کنگان", "خورموج", "عسلویه", "جم", "بندر دیر", "بندر دیلم", "تنگستان"],
+      "تهران": ["تهران", "شهریار", "اسلامشهر", "قدس", "ملارد", "ورامین", "پاکدشت", "رباط‌کریم", "قرچک", "بهارستان", "پردیس", "دماوند", "ری", "شمیرانات", "پیشوا", "فیروزکوه", "بومهن", "لواسان", "رودهن", "پرند", "اندیشه"],
+      "چهارمحال و بختیاری": ["شهرکرد", "بروجن", "لردگان", "فرخ‌شهر", "فارسان", "هفشجان", "سامان", "بن", "کیار", "کوهرنگ"],
+      "خراسان جنوبی": ["بیرجند", "قائن", "طبس", "فردوس", "نهبندان", "بشرویه", "سرایان", "سربیشه", "درمیان"],
+      "خراسان رضوی": ["مشهد", "نیشابور", "سبزوار", "تربت حیدریه", "کاشمر", "قوچان", "تربت جام", "تایباد", "چناران", "سرخس", "گناباد", "فریمان", "درگز", "خواف", "بردسکن", "طرقبه شاندیز", "گلبهار"],
+      "خراسان شمالی": ["بجنورد", "شیروان", "اسفراین", "آشخانه", "جاجرم", "فاروج", "گرمه", "راز و جرگلان"],
+      "خوزستان": ["اهواز", "دزفول", "آبادان", "بندر ماهشهر", "اندیمشک", "خرمشهر", "بهبهان", "ایذه", "شوشتر", "مسجدسلیمان", "شوش", "رامهرمز", "امیدیه", "شادگان", "سوسنگرد", "باغ‌ملک", "هندیجان"],
+      "زنجان": ["زنجان", "ابهر", "خرمدره", "قیدار", "هیدج", "صائین‌قلعه", "آب‌بر", "سلطانیه", "ماه‌نشان"],
+      "سمنان": ["سمنان", "شاهرود", "دامغان", "گرمسار", "مهدی‌شهر", "ایوانکی", "سرخه", "میامی"],
+      "سیستان و بلوچستان": ["زاهدان", "زابل", "ایرانشهر", "چابهار", "سراوان", "خاش", "کنارک", "نیک‌شهر", "زهک", "هیرمند", "سرباز"],
+      "فارس": ["شیراز", "مرودشت", "جهرم", "فسا", "کازرون", "صدرا", "داراب", "فیروزآباد", "لار", "آباده", "نورآباد", "اقلید", "استهبان", "گراش", "نی‌ریز", "لامرد", "زرین‌دشت", "سپیدان"],
+      "قزوین": ["قزوین", "الوند", "تاکستان", "آبیک", "اقبالیه", "محمدیه", "بوئین‌زهرا", "شال", "محمودآباد نمونه"],
+      "قم": ["قم", "قنوات", "جعفریه", "کهک", "دستجرد", "سلفچگان"],
+      "کردستان": ["سنندج", "سقز", "مریوان", "بانه", "قروه", "کامیاران", "بیجار", "دیواندره", "دهگلان", "سروآباد"],
+      "کرمان": ["کرمان", "سیرجان", "رفسنجان", "جیرفت", "بم", "زرند", "کهنوج", "شهربابک", "بافت", "بردسیر", "راور", "عنبرآباد", "منوجان"],
+      "کرمانشاه": ["کرمانشاه", "اسلام‌آباد غرب", "جوانرود", "کنگاور", "سرپل ذهاب", "سنقر", "هرسین", "صحنه", "پاوه", "روانسر", "گیلانغرب"],
+      "کهگیلویه و بویراحمد": ["یاسوج", "دوگنبدان (گچساران)", "دهدشت", "لیکک", "چرام", "سی‌سخت", "باشت"],
+      "گلستان": ["گرگان", "گنبد کاووس", "بندر ترکمن", "علی‌آباد کتول", "آزادشهر", "کردکوی", "کلاله", "آق‌قلا", "مینودشت", "گمیشان", "رامیان", "بندر گز"],
+      "گیلان": ["رشت", "بندر انزلی", "لاهیجان", "لنگرود", "تالش", "آستارا", "صومعه‌سرا", "آستانه اشرفیه", "رودسر", "فومن", "خمام", "ماسال", "رضوانشهر", "سیاهکل", "شفت", "رودبار"],
+      "لرستان": ["خرم‌آباد", "بروجرد", "دورود", "کوهدشت", "الیگودرز", "نورآباد", "ازنا", "الشتر", "پلدختر"],
+      "مازندران": ["ساری", "بابل", "آمل", "قائم‌شهر", "بهشهر", "چالوس", "نکا", "بابلسر", "تنکابن", "نوشهر", "فریدونکنار", "رامسر", "جویبار", "محمودآباد", "نور", "گلوگاه", "سوادکوه"],
+      "مرکزی": ["اراک", "ساوه", "خمین", "محلات", "دلیجان", "شازند", "مأمونیه", "تفرش", "آشتیان", "کمیجان"],
+      "هرمزگان": ["بندرعباس", "میناب", "دهبارز (رودان)", "بندر لنگه", "قشم", "کیش", "حاجی‌آباد", "بندر خمیر", "پارسیان", "بستک", "جاسک", "سیریک"],
+      "همدان": ["همدان", "ملایر", "نهاوند", "تویسرکان", "اسدآباد", "کبودرآهنگ", "بهار", "رزن", "لالجین"],
+      "یزد": ["یزد", "میبد", "اردکان", "بافق", "مهریز", "ابرکوه", "تفت", "اشکذر", "هرات"]
+    };
+
+    // ==================== 2. EXACT SPECIALTIES LIST ====================
+    const SPECIALTIES_LIST = [
+      "تهیه نقشه ثبت ادعا (عرصه و اعیان)",
+      "تفکیک آپارتمان و تهیه نقشه‌های تفکیکی واحدهای ساختمانی",
+      "تفکیک و افراز اراضی و املاک",
+      "کارشناسی رسمی دادگستری در رشته نقشه‌برداری",
+      "نظارت نقشه‌برداری",
+      "اجرای عملیات نقشه‌برداری",
+      "کارشناسی ماده ۲۷ قانون نظام مهندسی و کنترل ساختمان"
+    ];
+
+    // ==================== 3. TELEGRAM IDENTITY & STORAGE ====================
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    function getTelegramUser() {
+      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        return tg.initDataUnsafe.user;
+      }
+      return null;
+    }
+
+    const GOOGLE_SHEET_API_URL = "لینک_WEB_APP_گوگل_شیت_خود_را_اینجا_بگذارید";
+
+    const KEY_SURVEYORS = "srv_directory_v3";
+    const KEY_CURRENT_USER = "srv_logged_in_surveyor_v3";
+    const KEY_REQUESTS = "srv_requests_v3";
+    const KEY_RECEIPTS = "srv_receipts_v3";
+
+    const SAMPLE_SURVEYOR = {
+      id: "SRV-SAMPLE-001",
+      telegramUserId: null,
+      telegramUsername: "",
+      fullName: "علی رضایی",
+      nationalId: "0012345679",
+      phone: "09120000000",
+      province: "تهران",
+      city: "تهران",
+      registryZone: "حوزه ثبتی شمال و مرکز تهران",
+      licenseNo: "0106000001",
+      specialties: ["تفکیک آپارتمان و تهیه نقشه‌های تفکیکی واحدهای ساختمانی"],
+      timestamp: "۱۴۰۵/۰۹/۲۶ - ۲۰:۳۰",
+      freeConnectionsUsed: 0,
+      isPremiumPaid: false
+    };
+
+    function getSurveyors() {
+      const raw = localStorage.getItem(KEY_SURVEYORS);
+      if (!raw) {
+        localStorage.setItem(KEY_SURVEYORS, JSON.stringify([SAMPLE_SURVEYOR]));
+        return [SAMPLE_SURVEYOR];
+      }
+      return JSON.parse(raw);
+    }
+
+    function saveSurveyors(list) {
+      localStorage.setItem(KEY_SURVEYORS, JSON.stringify(list));
+      pushToCloud("surveyors", list);
+    }
+
+    async function syncFromCloud() {
+      if (!GOOGLE_SHEET_API_URL.startsWith("https://")) return;
+      try {
+        const res = await fetch(GOOGLE_SHEET_API_URL);
+        const data = await res.json();
+        if (data.ok) {
+          if (Array.isArray(data.surveyors)) {
+            localStorage.setItem(KEY_SURVEYORS, JSON.stringify(data.surveyors));
+          }
+          if (Array.isArray(data.requests)) {
+            localStorage.setItem(KEY_REQUESTS, JSON.stringify(data.requests));
+          }
+          updateHeaderStatus();
+          renderNavTabs();
+          renderPublicSearch();
+          if (typeof renderRestrictedDirectory === "function") renderRestrictedDirectory();
+          if (typeof renderCitizenRequests === "function") renderCitizenRequests();
+          if (typeof renderSurveyorInbox === "function") renderSurveyorInbox();
+        }
+      } catch (err) {
+        console.error("Cloud sync error:", err);
+      }
+    }
+
+    function pushToCloud(type, data) {
+      if (!GOOGLE_SHEET_API_URL.startsWith("https://")) return;
+      fetch(GOOGLE_SHEET_API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ type, data })
+      }).catch(err => console.error("Cloud save error:", err));
+    }
+
+    function deleteMyProfile() {
+      const cur = getCurrentSurveyor();
+      if (!cur) return;
+      const ok = confirm("آیا مطمئن هستید که می‌خواهید تمام اطلاعات خود را از بانک همکاران و دیتابیس حذف کنید؟ این عمل قابل بازگشت نیست.");
+      if (!ok) return;
+
+      const updatedList = getSurveyors().filter(s => s.id !== cur.id);
+      saveSurveyors(updatedList);
+      localStorage.removeItem(KEY_RECEIPTS);
+      setCurrentSurveyorId(null);
+
+      const form = document.getElementById("surveyorForm");
+      if (form) form.reset();
+      const delBox = document.getElementById("deleteProfileContainer");
+      if (delBox) delBox.style.display = "none";
+
+      updateHeaderStatus();
+      renderNavTabs();
+      renderPublicSearch();
+      switchTab("register");
+      showToast("اطلاعات شما به طور کامل از سامانه و دیتابیس حذف شد.");
+    }
+
+    // Automatic authentication bound to Telegram User ID (no national ID login!)
+    function getCurrentSurveyor() {
+      const list = getSurveyors();
+      const tgUser = getTelegramUser();
+
+      if (tgUser && tgUser.id) {
+        const byTgId = list.find(s => String(s.telegramUserId) === String(tgUser.id));
+        if (byTgId) {
+          localStorage.setItem(KEY_CURRENT_USER, byTgId.id);
+          return byTgId;
+        }
+      }
+
+      const savedId = localStorage.getItem(KEY_CURRENT_USER);
+      if (!savedId) return null;
+      const found = list.find(s => s.id === savedId) || null;
+      // If found belongs to another Telegram user, block access
+      if (found && tgUser && tgUser.id && found.telegramUserId && String(found.telegramUserId) !== String(tgUser.id)) {
+        return null;
+      }
+      return found;
+    }
+
+    function setCurrentSurveyorId(id) {
+      if (id) localStorage.setItem(KEY_CURRENT_USER, id);
+      else localStorage.removeItem(KEY_CURRENT_USER);
+      updateHeaderStatus();
+    }
+
+    function getRequests() {
+      const raw = localStorage.getItem(KEY_REQUESTS);
+      return raw ? JSON.parse(raw) : [];
+    }
+
+    function saveRequests(list) {
+      localStorage.setItem(KEY_REQUESTS, JSON.stringify(list));
+      pushToCloud("requests", list);
+    }
+
+    function getReceipts() {
+      const raw = localStorage.getItem(KEY_RECEIPTS);
+      return raw ? JSON.parse(raw) : [];
+    }
+
+    function saveReceipt(r) {
+      const list = getReceipts();
+      list.unshift(r);
+      localStorage.setItem(KEY_RECEIPTS, JSON.stringify(list));
+    }
+
+    // ==================== 4. INITIALIZATION & SELECTABLE SPECIALTIES ====================
+    let appMode = "citizen";
+    let selectedPublicSpecialty = "";
+    let selectedModalSpecialty = SPECIALTIES_LIST[1];
+
+    function populateProvinces() {
+      const provNames = Object.keys(IRAN_LOCATIONS);
+      const regProv = document.getElementById("province");
+      const pubProv = document.getElementById("pubProvince");
+
+      provNames.forEach(p => {
+        const opt1 = document.createElement("option");
+        opt1.value = p;
+        opt1.textContent = p;
+        regProv.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = p;
+        opt2.textContent = p;
+        pubProv.appendChild(opt2);
+      });
+
+      regProv.value = "تهران";
+      onProvinceChange("province", "city", false);
+      onProvinceChange("pubProvince", "pubCity", true);
+    }
+
+    function onProvinceChange(provSelectId, citySelectId, includeAllOption) {
+      const prov = document.getElementById(provSelectId).value;
+      const citySelect = document.getElementById(citySelectId);
+      citySelect.innerHTML = "";
+
+      if (includeAllOption) {
+        const allOpt = document.createElement("option");
+        allOpt.value = "";
+        allOpt.textContent = "همه شهرها";
+        citySelect.appendChild(allOpt);
+      }
+
+      const cities = IRAN_LOCATIONS[prov] || [];
+      cities.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        citySelect.appendChild(opt);
+      });
+    }
+
+    function populateSpecialties() {
+      // 1. Surveyor Registration Checkboxes (Selectable Cards)
+      const container = document.getElementById("specialtyCheckboxes");
+      container.innerHTML = "";
+      SPECIALTIES_LIST.forEach((spec, idx) => {
+        const label = document.createElement("label");
+        label.className = "spec-item" + (idx === 1 ? " selected" : "");
+        label.innerHTML = `
+          <input type="checkbox" value="${spec}" ${idx === 1 ? "checked" : ""} />
+          <span>${spec}</span>
+        `;
+        const cb = label.querySelector("input");
+        cb.addEventListener("change", () => {
+          label.classList.toggle("selected", cb.checked);
+        });
+        container.appendChild(label);
+      });
+
+      // 2. Public Search Selectable Chips (No dropdown!)
+      renderPublicSpecialtyChips();
+
+      // 3. Citizen Request Modal Selectable Radio Cards (No dropdown!)
+      renderModalSpecialtyList(SPECIALTIES_LIST[1]);
+    }
+
+    function renderPublicSpecialtyChips() {
+      const chipsWrap = document.getElementById("pubSpecialtyChips");
+      const allOptions = [{ label: "همه تخصص‌ها", value: "" }, ...SPECIALTIES_LIST.map(s => ({ label: s, value: s }))];
+
+      chipsWrap.innerHTML = allOptions.map(opt => `
+        <button type="button"
+          class="filter-chip ${selectedPublicSpecialty === opt.value ? 'active' : ''}"
+          onclick="selectPublicSpecialty('${opt.value.replace(/'/g, "\'")}')">
+          ${opt.label}
+        </button>
+      `).join("");
+    }
+
+    function selectPublicSpecialty(val) {
+      selectedPublicSpecialty = val;
+      renderPublicSpecialtyChips();
+      renderPublicSearch();
+    }
+
+    function renderModalSpecialtyList(defaultVal) {
+      selectedModalSpecialty = defaultVal || SPECIALTIES_LIST[0];
+      const listWrap = document.getElementById("reqSpecialtyList");
+      listWrap.innerHTML = SPECIALTIES_LIST.map(spec => `
+        <div class="spec-item ${selectedModalSpecialty === spec ? 'selected' : ''}"
+             onclick="selectModalSpecialty('${spec.replace(/'/g, "\'")}')">
+          <input type="radio" name="modalSpecRadio" ${selectedModalSpecialty === spec ? 'checked' : ''} style="margin-top:3px; accent-color:var(--accent);" />
+          <span>${spec}</span>
+        </div>
+      `).join("");
+    }
+
+    function selectModalSpecialty(val) {
+      selectedModalSpecialty = val;
+      renderModalSpecialtyList(val);
+    }
+
+    function setAppMode(mode) {
+      appMode = mode;
+      document.getElementById("modeCitizenBtn").classList.toggle("active", mode === "citizen");
+      document.getElementById("modeSurveyorBtn").classList.toggle("active", mode === "surveyor");
+      renderNavTabs();
+
+      if (mode === "citizen") {
+        switchTab("public-search");
+      } else {
+        const cur = getCurrentSurveyor();
+        switchTab(cur ? "inbox" : "register");
+      }
+    }
+
+    function renderNavTabs() {
+      const bar = document.getElementById("navTabsBar");
+      const cur = getCurrentSurveyor();
+      const myReqsCount = getRequests().length;
+      const inboxCount = cur ? getRequests().filter(r => r.surveyorId === cur.id).length : 0;
+
+      if (appMode === "citizen") {
+        bar.innerHTML = `
+          <button class="nav-tab active" data-tab="public-search" onclick="switchTab('public-search')">🔍 جستجوی کارشناس</button>
+          <button class="nav-tab" data-tab="my-requests" onclick="switchTab('my-requests')">📋 پیگیری درخواست‌ها (${myReqsCount})</button>
+        `;
+      } else {
+        bar.innerHTML = `
+          <button class="nav-tab" data-tab="register" onclick="switchTab('register')">📝 ${cur ? 'ویرایش مشخصات من' : 'ثبت خوداظهاری'}</button>
+          <button class="nav-tab" data-tab="directory" onclick="switchTab('directory')">👥 بانک همکاران</button>
+          <button class="nav-tab" data-tab="inbox" onclick="switchTab('inbox')">📩 کارتابل متقاضیان (${inboxCount})</button>
+        `;
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      const target = document.getElementById("tab-" + tabName);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+      });
+
+      if (tabName === "register") prefillSurveyorFormIfLoggedIn();
+      if (tabName === "public-search") renderPublicSearch();
+      if (tabName === "my-requests") renderCitizenRequests();
+      if (tabName === "directory") renderRestrictedDirectory();
+      if (tabName === "inbox") renderSurveyorInbox();
+    }
+
+    function updateHeaderStatus() {
+      const cur = getCurrentSurveyor();
+      const tgUser = getTelegramUser();
+      const badge = document.getElementById("userStatusBadge");
+      if (cur) {
+        badge.textContent = "👷‍♂️ " + cur.fullName;
+      } else if (tgUser) {
+        badge.textContent = "👤 " + (tgUser.first_name || "کاربر تلگرام");
+      } else {
+        badge.textContent = "کاربر مهمان";
+      }
+    }
+
+    function prefillSurveyorFormIfLoggedIn() {
+      const cur = getCurrentSurveyor();
+      const tgUser = getTelegramUser();
+      if (cur) {
+        document.getElementById("fullName").value = cur.fullName || "";
+        document.getElementById("nationalId").value = cur.nationalId || "";
+        document.getElementById("phone").value = cur.phone || "";
+        document.getElementById("province").value = cur.province || "تهران";
+        onProvinceChange("province", "city", false);
+        document.getElementById("city").value = cur.city || "تهران";
+        document.getElementById("registryZone").value = cur.registryZone || "";
+        document.getElementById("licenseNo").value = cur.licenseNo || "";
+        document.querySelectorAll("#specialtyCheckboxes input").forEach(cb => {
+          const isChecked = (cur.specialties || []).includes(cb.value);
+          cb.checked = isChecked;
+          cb.closest(".spec-item").classList.toggle("selected", isChecked);
+        });
+      } else if (tgUser && !document.getElementById("fullName").value) {
+        const autoName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ");
+        if (autoName) document.getElementById("fullName").value = autoName;
+      }
+    }
+
+    // ==================== 5. VALIDATION & REGISTRATION ====================
+    function toEnglishDigits(str) {
+      return String(str)
+        .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+    }
+
+    function isValidIranianNationalId(code) {
+      if (!/^\d{10}$/.test(code)) return false;
+      if (/^(\d){9}$/.test(code)) return false;
+      const check = parseInt(code[9], 10);
+      let sum = 0;
+      for (let i = 0; i < 9; i++) {
+        sum += parseInt(code[i], 10) * (10 - i);
+      }
+      const rem = sum % 11;
+      return (rem < 2 && check === rem) || (rem >= 2 && check === 11 - rem);
+    }
+
+    const acceptTerms = document.getElementById("acceptTerms");
+    const submitBtn = document.getElementById("submitBtn");
+    acceptTerms.addEventListener("change", () => {
+      submitBtn.disabled = !acceptTerms.checked;
+    });
+
+    document.getElementById("surveyorForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const nationalId = toEnglishDigits(document.getElementById("nationalId").value.trim());
+      const phone = toEnglishDigits(document.getElementById("phone").value.trim());
+      const province = document.getElementById("province").value;
+      const city = document.getElementById("city").value;
+      const registryZone = document.getElementById("registryZone").value.trim();
+      const licenseNo = toEnglishDigits(document.getElementById("licenseNo").value.trim());
+      const selectedSpecs = Array.from(document.querySelectorAll("#specialtyCheckboxes input:checked")).map(i => i.value);
+
+      let valid = true;
+      document.getElementById("errName").style.display = fullName.length >= 3 ? "none" : "block";
+      if (fullName.length < 3) valid = false;
+
+      const nidOk = isValidIranianNationalId(nationalId);
+      document.getElementById("errNationalId").style.display = nidOk ? "none" : "block";
+      if (!nidOk) valid = false;
+
+      const phoneOk = /^09\d{9}$/.test(phone);
+      document.getElementById("errPhone").style.display = phoneOk ? "none" : "block";
+      if (!phoneOk) valid = false;
+
+      document.getElementById("errZone").style.display = registryZone.length >= 2 ? "none" : "block";
+      if (registryZone.length < 2) valid = false;
+
+      document.getElementById("errSpec").style.display = selectedSpecs.length > 0 ? "none" : "block";
+      if (selectedSpecs.length === 0) valid = false;
+
+      if (!valid || !acceptTerms.checked) {
+        showToast("لطفاً تمام فیلدهای ستاره‌دار و تعهدنامه را تکمیل کنید.");
+        return;
+      }
+
+      const now = new Date();
+      const persianDate = new Intl.DateTimeFormat("fa-IR", {
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit"
+      }).format(now);
+
+      const tgUser = getTelegramUser();
+      const tgId = tgUser ? tgUser.id : null;
+      const tgUsername = tgUser && tgUser.username ? "@" + tgUser.username : "";
+
+      const list = getSurveyors();
+      // Match either by Telegram ID (if inside Telegram) or by National ID
+      let existing = (tgId ? list.find(s => String(s.telegramUserId) === String(tgId)) : null)
+                  || list.find(s => s.nationalId === nationalId);
+
+      // Security check: prevent someone else in Telegram from claiming an already-bound National ID
+      if (existing && existing.telegramUserId && tgId && String(existing.telegramUserId) !== String(tgId)) {
+        showToast("این کد ملی قبلاً به یک حساب تلگرام دیگر متصل شده است و امکان ورود با آن وجود ندارد.");
+        return;
+      }
+
+      if (existing) {
+        existing.telegramUserId = tgId || existing.telegramUserId;
+        existing.telegramUsername = tgUsername || existing.telegramUsername;
+        existing.fullName = fullName;
+        existing.nationalId = nationalId;
+        existing.phone = phone;
+        existing.province = province;
+        existing.city = city;
+        existing.registryZone = registryZone;
+        existing.licenseNo = licenseNo;
+        existing.specialties = selectedSpecs;
+        existing.timestamp = persianDate;
+      } else {
+        existing = {
+          id: "SRV-" + Math.floor(100000 + Math.random() * 900000),
+          telegramUserId: tgId,
+          telegramUsername: tgUsername,
+          fullName,
+          nationalId,
+          phone,
+          province,
+          city,
+          registryZone,
+          licenseNo,
+          specialties: selectedSpecs,
+          timestamp: persianDate,
+          freeConnectionsUsed: 0,
+          isPremiumPaid: false
+        };
+        list.unshift(existing);
+      }
+
+      saveSurveyors(list);
+      setCurrentSurveyorId(existing.id);
+      if (document.getElementById("deleteProfileContainer")) document.getElementById("deleteProfileContainer").style.display = "block";
+      saveReceipt(existing);
+
+      showToast("عضویت شما با موفقیت به حساب تلگرام شما متصل و ثبت شد.");
+      renderNavTabs();
+      switchTab("directory");
+    });
+
+    // ==================== 6. RESTRICTED COLLEAGUES DIRECTORY (TELEGRAM-BOUND) ====================
+    function renderRestrictedDirectory() {
+      const gate = document.getElementById("directoryGate");
+      const cur = getCurrentSurveyor();
+      const tgUser = getTelegramUser();
+
+      if (!cur) {
+        gate.innerHTML = `
+          <div class="lock-box">
+            <div class="lock-icon">🔒</div>
+            <h3 style="font-size:0.96rem; color:var(--primary); margin-bottom:6px;">دسترسی اختصاصی همکاران نقشه‌بردار</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:14px; line-height:1.7;">
+              به منظور حفظ امنیت و حریم خصوصی همکاران، ورود با کد ملی غیرفعال است و احراز هویت به صورت خودکار از طریق <strong>شناسه یکتای حساب تلگرام شما</strong> انجام می‌شود.<br/>
+              برای باز شدن بانک همکاران، فرم خوداظهاری خود را یک‌بار تکمیل نمایید.
+            </p>
+            ${tgUser ? `
+              <div style="background:#f0fdfa; border:1px solid var(--accent); border-radius:10px; padding:8px; margin-bottom:12px; font-size:0.77rem; color:#0f766e;">
+                🆔 حساب تلگرام شناسایی‌شده: <strong>${escapeHtml(tgUser.first_name || '')}</strong> (شناسه: <span dir="ltr">${tgUser.id}</span>)
+              </div>
+            ` : ""}
+            <button type="button" class="btn btn-primary" onclick="switchTab('register')">
+              📝 تکمیل فرم خوداظهاری و ورود خودکار
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const receipts = getReceipts();
+
+      gate.innerHTML = `
+        <div class="card" style="background:#f0fdfa; border-color:var(--accent); display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:0.79rem;">
+            <strong>✅ احراز هویت خودکار تلگرام:</strong> ${escapeHtml(cur.fullName)}
+            ${cur.telegramUsername ? `<span style="color:#0f766e;" dir="ltr">(${escapeHtml(cur.telegramUsername)})</span>` : ""}
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="action-btn" onclick="switchTab('register')">✏️ ویرایش پروفایل</button>
+            <button type="button" class="action-btn" style="color:var(--danger); border-color:#fecaca; background:#fef2f2;" onclick="deleteMyProfile()">🗑️ حذف کامل اطلاعات من</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:11px;">
+          <input type="text" id="dirSearchInput" placeholder="🔍 جستجو در بانک همکاران (نام، استان، شهر، کد ملی، حوزه ثبتی)..." oninput="filterColleagueCards()" />
+        </div>
+
+        <div id="colleagueCardsContainer"></div>
+
+        ${receipts.length > 0 ? `
+          <div class="card" style="margin-top:14px;">
+            <div class="card-title">🧾 رسید تعهدنامه حقوقی شما</div>
+            ${receipts.slice(0, 2).map(r => `
+              <div class="receipt-card">
+                <div class="receipt-row"><span>نام و نام خانوادگی:</span><strong>${escapeHtml(r.fullName)}</strong></div>
+                <div class="receipt-row"><span>کد ملی:</span><strong dir="ltr">${r.nationalId}</strong></div>
+                <div class="receipt-row"><span>موقعیت و حوزه:</span><strong>${escapeHtml(r.province)} - ${escapeHtml(r.city)} (${escapeHtml(r.registryZone)})</strong></div>
+                <div class="receipt-row"><span>زمان پذیرش مسئولیت:</span><strong>${r.timestamp}</strong></div>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
+      `;
+
+      filterColleagueCards();
+    }
+
+    function filterColleagueCards() {
+      const container = document.getElementById("colleagueCardsContainer");
+      if (!container) return;
+      const q = (document.getElementById("dirSearchInput")?.value || "").trim().toLowerCase();
+      const list = getSurveyors().filter(s => {
+        const hay = [s.fullName, s.nationalId, s.phone, s.province, s.city, s.registryZone, ...(s.specialties || [])].join(" ").toLowerCase();
+        return !q || hay.includes(q);
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center; font-size:0.82rem; color:var(--text-muted);">همکاری با این مشخصات یافت نشد.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(s => `
+        <div class="surveyor-card">
+          <div class="s-header">
+            <div class="s-name">👷‍♂️ ${escapeHtml(s.fullName)}</div>
+            <span class="badge-status badge-green">✔ همکار عضو</span>
+          </div>
+          <div class="s-meta">📍 <strong>استان و شهر:</strong> ${escapeHtml(s.province)} - ${escapeHtml(s.city)}</div>
+          <div class="s-meta">🏛️ <strong>حوزه ثبتی:</strong> ${escapeHtml(s.registryZone)}</div>
+          <div class="s-meta">🆔 <strong>کد ملی:</strong> <span dir="ltr">${escapeHtml(s.nationalId)}</span> ${s.licenseNo ? `| پروانه: <span dir="ltr">${escapeHtml(s.licenseNo)}</span>` : ""}</div>
+          <div class="s-meta">📞 <strong>تلفن همراه:</strong> <span dir="ltr">${escapeHtml(s.phone)}</span></div>
+          <div class="s-tags">
+            ${(s.specialties || []).map(sp => `<span class="s-tag">${escapeHtml(sp)}</span>`).join("")}
+          </div>
+          <div class="s-actions">
+            <a href="tel:${s.phone}" class="action-btn primary">📞 تماس مستقیم</a>
+            <button type="button" class="action-btn" onclick="copyText('${s.phone}', 'شماره موبایل کپی شد')">📋 کپی موبایل</button>
+            <button type="button" class="action-btn" onclick="copyText('${s.nationalId}', 'کد ملی کپی شد')">🆔 کپی کد ملی</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ==================== 7. PUBLIC CITIZEN SEARCH (MASKED INFO) ====================
+    function renderPublicSearch() {
+      const container = document.getElementById("publicResultsList");
+      const prov = document.getElementById("pubProvince").value;
+      const city = document.getElementById("pubCity").value;
+      const spec = selectedPublicSpecialty;
+      const kw = document.getElementById("pubKeyword").value.trim().toLowerCase();
+
+      const list = getSurveyors().filter(s => {
+        if (prov && s.province !== prov) return false;
+        if (city && s.city !== city) return false;
+        if (spec && !(s.specialties || []).includes(spec)) return false;
+        if (kw) {
+          const hay = [s.fullName, s.province, s.city, s.registryZone, ...(s.specialties || [])].join(" ").toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); font-size:0.83rem;">کارشناسی با فیلترهای انتخاب‌شده یافت نشد.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(s => `
+        <div class="surveyor-card">
+          <div class="s-header">
+            <div class="s-name">مهندس ${escapeHtml(s.fullName)}</div>
+            <span class="badge-status badge-green">آماده پذیرش درخواست</span>
+          </div>
+          <div class="s-meta">📍 <strong>موقعیت:</strong> استان ${escapeHtml(s.province)}، شهر ${escapeHtml(s.city)}</div>
+          <div class="s-meta">🏛️ <strong>حوزه ثبتی:</strong> ${escapeHtml(s.registryZone)}</div>
+          <div class="s-meta" style="color:var(--text-muted); font-size:0.75rem;">
+            🔒 شماره تماس و کد ملی جهت حفظ حریم خصوصی مخفی است و پس از ثبت درخواست، کارشناس با شما ارتباط می‌گیرد.
+          </div>
+          <div class="s-tags">
+            ${(s.specialties || []).map(sp => `<span class="s-tag">${escapeHtml(sp)}</span>`).join("")}
+          </div>
+          <div class="s-actions">
+            <button type="button" class="btn btn-primary" onclick="openRequestModal('${s.id}')">
+              📩 انتخاب کارشناس و ثبت رایگان درخواست
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openRequestModal(surveyorId) {
+      const s = getSurveyors().find(x => x.id === surveyorId);
+      if (!s) return;
+      document.getElementById("targetSurveyorId").value = s.id;
+      document.getElementById("modalTargetName").textContent = s.fullName + " (" + s.province + " - " + s.city + ")";
+
+      const tgUser = getTelegramUser();
+      if (tgUser && !document.getElementById("reqClientName").value) {
+        document.getElementById("reqClientName").value = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ");
+      }
+
+      const defaultSpec = (s.specialties && s.specialties.length > 0) ? s.specialties[0] : SPECIALTIES_LIST[0];
+      renderModalSpecialtyList(defaultSpec);
+      document.getElementById("requestModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.getElementById("citizenRequestForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const surveyorId = document.getElementById("targetSurveyorId").value;
+      const clientName = document.getElementById("reqClientName").value.trim();
+      const clientPhone = toEnglishDigits(document.getElementById("reqClientPhone").value.trim());
+      const specialty = selectedModalSpecialty;
+      const description = document.getElementById("reqDescription").value.trim();
+
+      if (clientName.length < 2 || !/^09\d{9}$/.test(clientPhone) || description.length < 5) {
+        showToast("لطفاً نام، شماره موبایل معتبر (۱۱ رقمی) و شرح درخواست را کامل وارد کنید.");
+        return;
+      }
+
+      const surveyor = getSurveyors().find(s => s.id === surveyorId);
+      const reqs = getRequests();
+
+      const newReq = {
+        id: "REQ-" + Math.floor(100000 + Math.random() * 900000),
+        surveyorId,
+        surveyorName: surveyor ? surveyor.fullName : "کارشناس",
+        clientName,
+        clientPhone,
+        specialty,
+        description,
+        createdAt: Date.now(),
+        createdAtFa: new Intl.DateTimeFormat("fa-IR", {
+          year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit"
+        }).format(new Date()),
+        status: "pending",
+        engineerReply: "",
+        connectedBy: ""
+      };
+
+      reqs.unshift(newReq);
+      saveRequests(reqs);
+
+      this.reset();
+      closeModal("requestModal");
+      renderNavTabs();
+      showToast("درخواست شما با موفقیت برای کارشناس ارسال شد.");
+      switchTab("my-requests");
+    });
+
+    // ==================== 8. CITIZEN TRACKING & 24-HOUR REASSIGNMENT ====================
+    function renderCitizenRequests() {
+      const container = document.getElementById("citizenRequestsList");
+      const reqs = getRequests();
+
+      if (reqs.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:0.82rem; padding:16px 0;">هنوز درخواستی ثبت نکرده‌اید.</p>`;
+        return;
+      }
+
+      const now = Date.now();
+      const TWENTY_FOUR_HOURS = 24 * 60 * 60 * 1000;
+
+      container.innerHTML = reqs.map(r => {
+        const elapsed = now - r.createdAt;
+        const canReassign = r.status !== "connected" && elapsed >= TWENTY_FOUR_HOURS;
+        const hoursLeft = Math.max(0, Math.ceil((TWENTY_FOUR_HOURS - elapsed) / (60 * 60 * 1000)));
+
+        let statusBadge = `<span class="badge-status badge-amber">⏳ در انتظار پاسخ (${hoursLeft} ساعت مانده)</span>`;
+        if (r.status === "replied") statusBadge = `<span class="badge-status badge-green">💬 کارشناس پاسخ داد</span>`;
+        if (r.status === "connected") statusBadge = `<span class="badge-status badge-green">✅ ارتباط برقرار و انجام شد</span>`;
+        if (canReassign) statusBadge = `<span class="badge-status badge-red">⚠️ مهلت ۲۴ ساعته تمام شد</span>`;
+
+        return `
+          <div class="surveyor-card">
+            <div class="s-header">
+              <div class="s-name">کارشناس: ${escapeHtml(r.surveyorName)}</div>
+              ${statusBadge}
+            </div>
+            <div class="s-meta">📌 <strong>تخصص:</strong> ${escapeHtml(r.specialty)}</div>
+            <div class="s-meta">📝 <strong>شرح:</strong> ${escapeHtml(r.description)}</div>
+            <div class="s-meta" style="font-size:0.74rem; color:var(--text-muted);">🕒 زمان ثبت: ${r.createdAtFa} | کد: ${r.id}</div>
+
+            ${r.engineerReply ? `
+              <div style="background:#f0fdfa; border:1px solid var(--accent); padding:9px; border-radius:9px; margin-top:8px; font-size:0.79rem;">
+                <strong>پاسخ مهندس:</strong> ${escapeHtml(r.engineerReply)}
+              </div>
+            ` : ""}
+
+            <div class="s-actions">
+              ${r.status !== "connected" ? `
+                <button type="button" class="action-btn accent" onclick="markRequestConnected('${r.id}', 'مالک / متقاضی')">
+                  ☑️ تأیید ایجاد ارتباط با کارشناس
+                </button>
+              ` : ""}
+              ${canReassign ? `
+                <button type="button" class="action-btn primary" onclick="reassignRequest('${r.id}')">
+                  🔄 تغییر مهندس و ثبت مجدد
+                </button>
+              ` : r.status !== "connected" ? `
+                <button type="button" class="action-btn" onclick="simulate24HoursPass('${r.id}')" title="برای تست عملکرد پس از ۲۴ ساعت">
+                  ⏩ شبیه‌سازی گذشت ۲۴ ساعت
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function simulate24HoursPass(reqId) {
+      const reqs = getRequests();
+      const r = reqs.find(x => x.id === reqId);
+      if (!r) return;
+      r.createdAt = Date.now() - (25 * 60 * 60 * 1000);
+      saveRequests(reqs);
+      renderCitizenRequests();
+      showToast("زمان درخواست به ۲۵ ساعت قبل تغییر کرد؛ دکمه تغییر مهندس فعال شد.");
+    }
+
+    function reassignRequest(reqId) {
+      const reqs = getRequests().filter(x => x.id !== reqId);
+      saveRequests(reqs);
+      renderNavTabs();
+      switchTab("public-search");
+      showToast("درخواست قبلی لغو شد. اکنون می‌توانید کارشناس دیگری انتخاب کنید.");
+    }
+
+    // ==================== 9. CONNECTION CONFIRMATION & 3-LEAD QUOTA / PAYMENT ====================
+    function markRequestConnected(reqId, who) {
+      const reqs = getRequests();
+      const req = reqs.find(x => x.id === reqId);
+      if (!req || req.status === "connected") return;
+
+      req.status = "connected";
+      req.connectedBy = who;
+      saveRequests(reqs);
+
+      const surveyors = getSurveyors();
+      const eng = surveyors.find(s => s.id === req.surveyorId);
+      if (eng) {
+        eng.freeConnectionsUsed = (eng.freeConnectionsUsed || 0) + 1;
+        saveSurveyors(surveyors);
+      }
+
+      showToast("ارتباط طرفین تأیید و در سوابق ثبت شد.");
+      if (appMode === "citizen") renderCitizenRequests();
+      else renderSurveyorInbox();
+    }
+
+    function renderSurveyorInbox() {
+      const gate = document.getElementById("surveyorInboxGate");
+      const cur = getCurrentSurveyor();
+
+      if (!cur) {
+        gate.innerHTML = `
+          <div class="lock-box">
+            <div class="lock-icon">👷‍♂️</div>
+            <h3 style="font-size:0.95rem; color:var(--primary); margin-bottom:6px;">کارتابل اختصاصی مهندس نقشه‌بردار</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">
+              پس از تکمیل فرم خوداظهاری، حساب شما به شناسه تلگرام متصل شده و کارتابل به صورت خودکار باز می‌شود.
+            </p>
+            <button type="button" class="btn btn-primary" onclick="switchTab('register')">📝 تکمیل فرم خوداظهاری</button>
+          </div>
+        `;
+        return;
+      }
+
+      const limit = PAYMENT_CONFIG.freeConnectionsLimit;
+      const used = cur.freeConnectionsUsed || 0;
+      const freeRemaining = Math.max(0, limit - used);
+      const needsPayment = used >= limit && !cur.isPremiumPaid;
+
+      let quotaHtml = "";
+      if (!needsPayment) {
+        quotaHtml = `
+          <div class="card" style="background:#f0fdfa; border-color:var(--accent);">
+            <div style="font-size:0.82rem; font-weight:800; color:#0f766e;">
+              🎁 سهمیه معرفی متقاضی رایگان: ${freeRemaining} از ${limit} ارتباط رایگان باقی مانده است
+            </div>
+            <p style="font-size:0.74rem; color:var(--text-muted); margin-top:3px;">
+              پس از ایجاد ارتباط موفق با ${limit} متقاضی، جهت دریافت معرفی‌های جدید اشتراک ادامه خدمات فعال می‌شود.
+            </p>
+          </div>
+        `;
+      } else {
+        quotaHtml = `
+          <div class="quota-banner">
+            <div style="font-size:0.88rem; font-weight:800; color:#92400e; margin-bottom:5px;">
+              ⚠️ تکمیل سهمیه ${limit} متقاضی رایگان — تمدید اشتراک ادامه خدمات
+            </div>
+            <p style="font-size:0.78rem; color:#451a03; line-height:1.6;">
+              همکار گرامی، تاکنون <strong>${used} ارتباط موفق</strong> با متقاضیان برای شما ثبت شده است. برای ادامه دریافت درخواست‌های جدید، لطفاً مبلغ <strong>${PAYMENT_CONFIG.subscriptionFeeText}</strong> را از یکی از روش‌های زیر واریز و کد پیگیری را ثبت نمایید:
+            </p>
+
+            <div class="pay-method-card">
+              <div style="font-size:0.79rem; font-weight:800; color:var(--primary);">💳 روش اول: پرداخت ریالی (کارت به کارت / شبا)</div>
+              <div style="font-size:0.73rem; color:var(--text-muted); margin-top:4px;">شماره کارت (به نام <strong>${PAYMENT_CONFIG.cardHolderName}</strong>):</div>
+              <div class="copy-box">
+                <span>${PAYMENT_CONFIG.cardNumberDisplay}</span>
+                <button type="button" class="action-btn" style="flex:0; padding:3px 8px;" onclick="copyText('${PAYMENT_CONFIG.cardNumberRaw}', 'شماره کارت کپی شد')">کپی</button>
+              </div>
+              <div style="font-size:0.73rem; color:var(--text-muted); margin-top:6px;">شماره شبا:</div>
+              <div class="copy-box">
+                <span style="font-size:0.71rem;">${PAYMENT_CONFIG.ibanNumber}</span>
+                <button type="button" class="action-btn" style="flex:0; padding:3px 8px;" onclick="copyText('${PAYMENT_CONFIG.ibanNumber}', 'شماره شبا کپی شد')">کپی</button>
+              </div>
+            </div>
+
+            <div class="pay-method-card">
+              <div style="font-size:0.79rem; font-weight:800; color:var(--primary);">🪙 روش دوم: پرداخت ارزی (۵ تتر USDT)</div>
+              <div style="font-size:0.73rem; color:var(--text-muted); margin-top:4px;">آدرس کیف پول (ولت):</div>
+              <div class="copy-box">
+                <span style="font-size:0.7rem;">${PAYMENT_CONFIG.cryptoWalletAddress}</span>
+                <button type="button" class="action-btn" style="flex:0; padding:3px 8px;" onclick="copyText('${PAYMENT_CONFIG.cryptoWalletAddress}', 'آدرس ولت تتر کپی شد')">کپی</button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:6px; margin-top:10px;">
+              <input type="text" id="paymentTxId" placeholder="شماره پیگیری واریز یا هش تراکنش (TxID)" />
+              <button type="button" class="btn btn-gold" style="width:auto; white-space:nowrap;" onclick="submitEngineerPayment()">ثبت پرداخت</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const myReqs = getRequests().filter(r => r.surveyorId === cur.id);
+
+      gate.innerHTML = `
+        ${quotaHtml}
+        <div class="card">
+          <div class="card-title">📩 درخواست‌های ارسالی متقاضیان برای شما (${myReqs.length})</div>
+          ${myReqs.length === 0 ? `<p style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:14px 0;">هنوز درخواستی از طرف متقاضیان ثبت نشده است.</p>` : ""}
+          ${myReqs.map(r => `
+            <div class="surveyor-card" style="background:#f8fafc;">
+              <div class="s-header">
+                <div class="s-name">متقاضی: ${escapeHtml(r.clientName)}</div>
+                <span class="badge-status ${r.status === 'connected' ? 'badge-green' : 'badge-amber'}">
+                  ${r.status === 'connected' ? '✅ انجام شده' : r.status === 'replied' ? '💬 پاسخ داده شده' : '🆕 جدید'}
+                </span>
+              </div>
+              <div class="s-meta">📌 <strong>موضوع:</strong> ${escapeHtml(r.specialty)}</div>
+              <div class="s-meta">📝 <strong>شرح کار:</strong> ${escapeHtml(r.description)}</div>
+              <div class="s-meta">📞 <strong>شماره تماس متقاضی:</strong> ${needsPayment ? '🔒 پس از تمدید اشتراک نمایش داده می‌شود' : `<span dir="ltr">${escapeHtml(r.clientPhone)}</span>`}</div>
+
+              ${!needsPayment ? `
+                <div class="s-actions">
+                  <a href="tel:${r.clientPhone}" class="action-btn primary">📞 تماس با متقاضی</a>
+                  <button type="button" class="action-btn" onclick="openReplyModal('${r.id}')">💬 ارسال پاسخ متنی</button>
+                  ${r.status !== "connected" ? `
+                    <button type="button" class="action-btn accent" onclick="markRequestConnected('${r.id}', 'مهندس نقشه‌بردار')">
+                      ☑️ تأیید ایجاد ارتباط
+                    </button>
+                  ` : ""}
+                </div>
+              ` : `
+                <div style="font-size:0.75rem; color:var(--danger); font-weight:700; margin-top:6px;">
+                  🔒 برای مشاهده شماره تماس و پاسخگویی به این متقاضی، اشتراک خود را در کادر بالا تمدید نمایید.
+                </div>
+              `}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function openReplyModal(reqId) {
+      document.getElementById("replyRequestId").value = reqId;
+      document.getElementById("replyModal").classList.add("open");
+    }
+
+    document.getElementById("engineerReplyForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const reqId = document.getElementById("replyRequestId").value;
+      const text = document.getElementById("replyText").value.trim();
+      if (!text) return;
+
+      const reqs = getRequests();
+      const r = reqs.find(x => x.id === reqId);
+      if (r) {
+        r.engineerReply = text;
+        if (r.status === "pending") r.status = "replied";
+        saveRequests(reqs);
+      }
+
+      this.reset();
+      closeModal("replyModal");
+      renderSurveyorInbox();
+      showToast("پاسخ شما برای متقاضی ارسال شد.");
+    });
+
+    function submitEngineerPayment() {
+      const tx = document.getElementById("paymentTxId")?.value.trim();
+      if (!tx || tx.length < 4) {
+        showToast("لطفاً شماره پیگیری بانکی یا هش تراکنش رمزارز را وارد کنید.");
+        return;
+      }
+      const cur = getCurrentSurveyor();
+      if (!cur) return;
+
+      const list = getSurveyors();
+      const eng = list.find(s => s.id === cur.id);
+      if (eng) {
+        eng.isPremiumPaid = true;
+        eng.paymentTx = tx;
+        saveSurveyors(list);
+      }
+      showToast("رسید پرداخت ثبت شد و حساب شما برای ادامه خدمات فعال گردید.");
+      renderSurveyorInbox();
+    }
+
+    // ==================== 10. HELPERS ====================
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(msg);
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Boot
+    populateProvinces();
+    populateSpecialties();
+    getSurveyors();
+    updateHeaderStatus();
+    if (getCurrentSurveyor() && document.getElementById("deleteProfileContainer")) {
+      document.getElementById("deleteProfileContainer").style.display = "block";
+    }
+    renderNavTabs();
+    renderPublicSearch();
+    syncFromCloud();
+  </script>
+</body>
+</html>
