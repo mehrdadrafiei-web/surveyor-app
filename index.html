@@ -251,12 +251,6 @@
       letter-spacing: 0.4px;
     }
 
-    .hint-text {
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
     .error-msg {
       font-size: 0.75rem;
       color: var(--danger);
@@ -399,14 +393,6 @@
     .btn-gold {
       background: var(--gold);
       color: #ffffff;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      border: 1.5px solid var(--primary);
-      color: var(--primary);
-      padding: 8px 11px;
-      font-size: 0.79rem;
     }
 
     /* Lock Banner */
@@ -847,6 +833,19 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    // =========================================================================
+    // تنظیمات پرداخت و اشتراک ادامه خدمات (این بخش را هر زمان خواستید ویرایش کنید)
+    // =========================================================================
+    const PAYMENT_CONFIG = {
+      freeConnectionsLimit: 3,                              // تعداد ارتباط رایگان قبل از نیاز به پرداخت
+      subscriptionFeeText: "۵۰۰,۰۰۰ تومان (یا معادل ۱۰ تتر USDT)", // متن مبلغ اشتراک
+      cardNumberDisplay: "6037-9975-0000-0000",             // شماره کارت نمایشی (با خط تیره)
+      cardNumberRaw: "6037997500000000",                    // شماره کارت جهت کپی سریع (بدون خط تیره)
+      cardHolderName: "سامانه خوداظهاری مهندسان نقشه‌بردار", // نام صاحب حساب
+      cryptoNetwork: "USDT - شبکه TRC20",                   // شبکه رمزارز
+      cryptoWalletAddress: "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE" // آدرس کیف پول رمزارز
+    };
+
     // ==================== 1. FULL 31 IRAN PROVINCES & CITIES ====================
     const IRAN_LOCATIONS = {
       "آذربایجان شرقی": ["تبریز", "مراغه", "مرند", "اهر", "میانه", "بناب", "سراب", "آذرشهر", "هادی‌شهر", "عجب‌شیر", "ملکان", "شبستر", "بستان‌آباد", "هشترود", "جلفا", "اسکو", "سهند"],
@@ -966,7 +965,7 @@
       tg.expand();
     }
 
-    let appMode = "citizen"; // 'citizen' | 'surveyor'
+    let appMode = "citizen";
 
     function populateProvinces() {
       const provNames = Object.keys(IRAN_LOCATIONS);
@@ -1017,7 +1016,6 @@
       const reqSpec = document.getElementById("reqSpecialty");
 
       SPECIALTIES_LIST.forEach((spec, idx) => {
-        // Checkboxes for Surveyor Registration
         const label = document.createElement("label");
         label.className = "spec-item" + (idx === 1 ? " selected" : "");
         label.innerHTML = `
@@ -1030,13 +1028,11 @@
         });
         container.appendChild(label);
 
-        // Public Search Dropdown
         const opt1 = document.createElement("option");
         opt1.value = spec;
         opt1.textContent = spec;
         pubSpec.appendChild(opt1);
 
-        // Citizen Request Modal Dropdown
         const opt2 = document.createElement("option");
         opt2.value = spec;
         opt2.textContent = spec;
@@ -1208,7 +1204,6 @@
       switchTab("directory");
     });
 
-    // Quick login for existing registered surveyors (by National ID)
     function quickLoginByNationalId() {
       const input = document.getElementById("quickLoginNid");
       if (!input) return;
@@ -1553,19 +1548,20 @@
         return;
       }
 
+      const limit = PAYMENT_CONFIG.freeConnectionsLimit;
       const used = cur.freeConnectionsUsed || 0;
-      const freeRemaining = Math.max(0, 3 - used);
-      const needsPayment = used >= 3 && !cur.isPremiumPaid;
+      const freeRemaining = Math.max(0, limit - used);
+      const needsPayment = used >= limit && !cur.isPremiumPaid;
 
       let quotaHtml = "";
       if (!needsPayment) {
         quotaHtml = `
           <div class="card" style="background:#f0fdfa; border-color:var(--accent);">
             <div style="font-size:0.82rem; font-weight:800; color:#0f766e;">
-              🎁 سهمیه معرفی متقاضی رایگان: ${freeRemaining} از ۳ ارتباط رایگان باقی مانده است
+              🎁 سهمیه معرفی متقاضی رایگان: ${freeRemaining} از ${limit} ارتباط رایگان باقی مانده است
             </div>
             <p style="font-size:0.74rem; color:var(--text-muted); margin-top:3px;">
-              پس از ایجاد ارتباط موفق با ۳ متقاضی، جهت دریافت معرفی‌های جدید اشتراک ادامه خدمات فعال می‌شود.
+              پس از ایجاد ارتباط موفق با ${limit} متقاضی، جهت دریافت معرفی‌های جدید اشتراک ادامه خدمات فعال می‌شود.
             </p>
           </div>
         `;
@@ -1573,26 +1569,26 @@
         quotaHtml = `
           <div class="quota-banner">
             <div style="font-size:0.88rem; font-weight:800; color:#92400e; margin-bottom:5px;">
-              ⚠️ تکمیل سهمیه ۳ متقاضی رایگان — تمدید اشتراک ادامه خدمات
+              ⚠️ تکمیل سهمیه ${limit} متقاضی رایگان — تمدید اشتراک ادامه خدمات
             </div>
             <p style="font-size:0.78rem; color:#451a03; line-height:1.6;">
-              همکار گرامی، تاکنون <strong>${used} ارتباط موفق</strong> با متقاضیان برای شما ثبت شده است. برای ادامه دریافت درخواست‌های جدید، لطفاً مبلغ <strong>۵۰۰,۰۰۰ تومان (یا معادل ۱۰ تتر USDT)</strong> را از یکی از روش‌های زیر پرداخت و کد پیگیری را ثبت نمایید:
+              همکار گرامی، تاکنون <strong>${used} ارتباط موفق</strong> با متقاضیان برای شما ثبت شده است. برای ادامه دریافت درخواست‌های جدید، لطفاً مبلغ <strong>${PAYMENT_CONFIG.subscriptionFeeText}</strong> را از یکی از روش‌های زیر پرداخت و کد پیگیری را ثبت نمایید:
             </p>
 
             <div class="pay-method-card">
               <div style="font-size:0.79rem; font-weight:800; color:var(--primary);">💳 روش اول: پرداخت کارت به کارت</div>
               <div class="copy-box">
-                <span>6037-9975-0000-0000</span>
-                <button type="button" class="action-btn" style="flex:0; padding:3px 8px;" onclick="copyText('6037997500000000', 'شماره کارت کپی شد')">کپی</button>
+                <span>${PAYMENT_CONFIG.cardNumberDisplay}</span>
+                <button type="button" class="action-btn" style="flex:0; padding:3px 8px;" onclick="copyText('${PAYMENT_CONFIG.cardNumberRaw}', 'شماره کارت کپی شد')">کپی</button>
               </div>
-              <div style="font-size:0.72rem; color:var(--text-muted); margin-top:3px;">به نام: سامانه خوداظهاری مهندسان نقشه‌بردار</div>
+              <div style="font-size:0.72rem; color:var(--text-muted); margin-top:3px;">به نام: ${PAYMENT_CONFIG.cardHolderName}</div>
             </div>
 
             <div class="pay-method-card">
-              <div style="font-size:0.79rem; font-weight:800; color:var(--primary);">🪙 روش دوم: پرداخت رمزارز (USDT - شبکه TRC20)</div>
+              <div style="font-size:0.79rem; font-weight:800; color:var(--primary);">🪙 روش دوم: پرداخت رمزارز (${PAYMENT_CONFIG.cryptoNetwork})</div>
               <div class="copy-box">
-                <span style="font-size:0.72rem;">TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE</span>
-                <button type="button" class="action-btn" style="flex:0; padding:3px 8px;" onclick="copyText('TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE', 'آدرس کیف پول تتر کپی شد')">کپی</button>
+                <span style="font-size:0.72rem;">${PAYMENT_CONFIG.cryptoWalletAddress}</span>
+                <button type="button" class="action-btn" style="flex:0; padding:3px 8px;" onclick="copyText('${PAYMENT_CONFIG.cryptoWalletAddress}', 'آدرس کیف پول کپی شد')">کپی</button>
               </div>
             </div>
 
